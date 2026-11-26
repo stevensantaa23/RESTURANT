@@ -1,5 +1,5 @@
-import customtkinter as ctk
 from tkinter import ttk, messagebox
+import customtkinter as ctk
 
 from products import (
     add_menu_product,
@@ -58,7 +58,6 @@ class ProductsPage(ctk.CTkFrame):
         subtitle.pack(anchor="w")
 
     def add_field(self, parent, label_text, padx=20):
-
         label = ctk.CTkLabel(
             parent, text=label_text, font=("Arial", 12), text_color=GRAY_COLOR
         )
@@ -298,7 +297,6 @@ class ProductsPage(ctk.CTkFrame):
         self.name_entry.focus()
 
     def read_form(self):
-
         name = self.name_entry.get()
         category = self.category_box.get()
 

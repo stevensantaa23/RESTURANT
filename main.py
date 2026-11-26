@@ -1,7 +1,11 @@
+"""Application entry point and sidebar navigation for the Restaurant System."""
+
 import customtkinter as ctk
 
+from billing_page import BillingPage
 from dashboard_page import DashboardPage
 from database import create_tables
+from orders_page import OrdersPage
 from products_page import ProductsPage
 from theme import (
     BG_COLOR,
@@ -21,7 +25,6 @@ ctk.set_default_color_theme("green")
 
 
 class PlaceholderPage(ctk.CTkFrame):
-
     def __init__(self, parent, title):
         super().__init__(parent, fg_color="transparent")
 
@@ -60,7 +63,6 @@ menu_buttons = {}
 
 
 def show_page(name):
-
     for page in pages.values():
         page.pack_forget()
     pages[name].pack(fill="both", expand=True)
@@ -73,6 +75,10 @@ def show_page(name):
 
     if name == "Dashboard":
         pages["Dashboard"].refresh()
+    elif name in ("Orders", "Billing"):
+        pages[name].refresh_data()
+    elif name == "Products":
+        pages["Products"].refresh_table()
 
 
 sidebar = ctk.CTkFrame(
@@ -120,8 +126,8 @@ main_area.pack(side="left", fill="both", expand=True, padx=25, pady=20)
 pages["Dashboard"] = DashboardPage(main_area)
 pages["Products"] = ProductsPage(main_area)
 pages["Customers"] = PlaceholderPage(main_area, "Customers")
-pages["Orders"] = PlaceholderPage(main_area, "Orders")
-pages["Billing"] = PlaceholderPage(main_area, "Billing")
+pages["Orders"] = OrdersPage(main_area)
+pages["Billing"] = BillingPage(main_area)
 
 show_page("Dashboard")
 
